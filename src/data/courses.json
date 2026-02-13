@@ -1,0 +1,357 @@
+{
+    "courses": [
+        {
+            "id": "soft-skills",
+            "title": "Habilidades Blandas",
+            "description": "Desarrolla competencias interpersonales esenciales para el éxito profesional",
+            "icon": "users",
+            "color": "#667eea",
+            "modules": [
+                {
+                    "id": "communication",
+                    "title": "Comunicación Efectiva",
+                    "lessons": [
+                        {
+                            "title": "Fundamentos de la Comunicación",
+                            "content": "La comunicación efectiva es la base de todas las relaciones profesionales exitosas. Implica no solo transmitir información claramente, sino también escuchar activamente y comprender las perspectivas de los demás.\n\n**Elementos clave:**\n- Claridad en el mensaje\n- Escucha activa\n- Empatía\n- Lenguaje corporal apropiado\n- Feedback constructivo"
+                        },
+                        {
+                            "title": "Comunicación Verbal y No Verbal",
+                            "content": "El 93% de la comunicación es no verbal. Tu tono de voz, postura y expresiones faciales comunican tanto o más que tus palabras.\n\n**Consejos prácticos:**\n- Mantén contacto visual\n- Usa un tono de voz apropiado\n- Sé consciente de tu lenguaje corporal\n- Adapta tu estilo según la audiencia"
+                        }
+                    ],
+                    "quiz": {
+                        "questions": [
+                            {
+                                "question": "¿Qué porcentaje de la comunicación es no verbal?",
+                                "options": [
+                                    "30%",
+                                    "55%",
+                                    "70%",
+                                    "93%"
+                                ],
+                                "correctAnswer": 3,
+                                "points": 10
+                            },
+                            {
+                                "question": "¿Cuál es el elemento MÁS importante de la escucha activa?",
+                                "options": [
+                                    "Interrumpir para dar tu opinión",
+                                    "Prestar atención completa al hablante",
+                                    "Pensar en tu respuesta mientras hablan",
+                                    "Mirar tu teléfono ocasionalmente"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            },
+                            {
+                                "question": "La empatía en la comunicación significa:",
+                                "options": [
+                                    "Estar de acuerdo con todo",
+                                    "Comprender las emociones del otro",
+                                    "Ignorar los sentimientos",
+                                    "Hablar más que escuchar"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "teamwork",
+                    "title": "Trabajo en Equipo",
+                    "lessons": [
+                        {
+                            "title": "Colaboración Efectiva",
+                            "content": "El trabajo en equipo exitoso requiere confianza, comunicación abierta y objetivos compartidos. Cada miembro aporta habilidades únicas que fortalecen al grupo.\n\n**Principios fundamentales:**\n- Respeto mutuo\n- Responsabilidad compartida\n- Comunicación transparente\n- Resolución constructiva de conflictos"
+                        },
+                        {
+                            "title": "Roles en el Equipo",
+                            "content": "Cada persona en un equipo tiene fortalezas diferentes. Reconocer y valorar estos roles diversos es clave para el éxito colectivo.\n\n**Tipos de roles:**\n- Líder: Guía y motiva\n- Facilitador: Mantiene la armonía\n- Innovador: Aporta ideas creativas\n- Ejecutor: Completa tareas eficientemente"
+                        }
+                    ],
+                    "quiz": {
+                        "questions": [
+                            {
+                                "question": "¿Qué es lo MÁS importante en un equipo efectivo?",
+                                "options": [
+                                    "Competir entre miembros",
+                                    "Confianza y comunicación",
+                                    "Trabajar individualmente",
+                                    "Evitar conflictos a toda costa"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            },
+                            {
+                                "question": "¿Cómo se deben manejar los conflictos en un equipo?",
+                                "options": [
+                                    "Ignorarlos",
+                                    "Culpar a otros",
+                                    "Abordarlos constructivamente",
+                                    "Abandonar el equipo"
+                                ],
+                                "correctAnswer": 2,
+                                "points": 10
+                            },
+                            {
+                                "question": "La diversidad de roles en un equipo:",
+                                "options": [
+                                    "Causa problemas",
+                                    "Es innecesaria",
+                                    "Fortalece al grupo",
+                                    "Debe evitarse"
+                                ],
+                                "correctAnswer": 2,
+                                "points": 10
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "leadership",
+                    "title": "Liderazgo",
+                    "lessons": [
+                        {
+                            "title": "Liderazgo Efectivo",
+                            "content": "Un buen líder inspira, motiva y empodera a su equipo. El liderazgo no se trata de autoridad, sino de influencia positiva y ejemplo.\n\n**Características de un líder:**\n- Visión clara\n- Integridad\n- Capacidad de inspirar\n- Toma de decisiones efectiva\n- Desarrollo de otros"
+                        }
+                    ],
+                    "quiz": {
+                        "questions": [
+                            {
+                                "question": "El liderazgo efectivo se basa principalmente en:",
+                                "options": [
+                                    "Autoridad y control",
+                                    "Inspiración y ejemplo",
+                                    "Dar órdenes",
+                                    "Trabajar solo"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            },
+                            {
+                                "question": "¿Qué debe hacer un líder cuando su equipo comete errores?",
+                                "options": [
+                                    "Castigar severamente",
+                                    "Ignorar el error",
+                                    "Convertirlo en oportunidad de aprendizaje",
+                                    "Culpar públicamente"
+                                ],
+                                "correctAnswer": 2,
+                                "points": 10
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "info-security",
+            "title": "Seguridad de la Información",
+            "description": "Protege los datos y sistemas de la organización contra amenazas digitales",
+            "icon": "shield",
+            "color": "#f5576c",
+            "modules": [
+                {
+                    "id": "passwords",
+                    "title": "Gestión de Contraseñas",
+                    "lessons": [
+                        {
+                            "title": "Contraseñas Seguras",
+                            "content": "Las contraseñas son la primera línea de defensa contra accesos no autorizados. Una contraseña débil puede comprometer toda la seguridad de la organización.\n\n**Características de una contraseña segura:**\n- Mínimo 12 caracteres\n- Combinación de mayúsculas, minúsculas, números y símbolos\n- No usar información personal\n- Única para cada cuenta\n- Cambiarla periódicamente"
+                        },
+                        {
+                            "title": "Gestores de Contraseñas",
+                            "content": "Los gestores de contraseñas son herramientas esenciales para mantener contraseñas únicas y seguras sin tener que recordarlas todas.\n\n**Beneficios:**\n- Genera contraseñas complejas automáticamente\n- Almacena de forma segura\n- Autocompletado seguro\n- Sincronización entre dispositivos"
+                        }
+                    ],
+                    "quiz": {
+                        "questions": [
+                            {
+                                "question": "¿Cuál es la longitud MÍNIMA recomendada para una contraseña segura?",
+                                "options": [
+                                    "6 caracteres",
+                                    "8 caracteres",
+                                    "10 caracteres",
+                                    "12 caracteres"
+                                ],
+                                "correctAnswer": 3,
+                                "points": 10
+                            },
+                            {
+                                "question": "¿Es seguro usar la misma contraseña en múltiples cuentas?",
+                                "options": [
+                                    "Sí, es más fácil de recordar",
+                                    "No, compromete todas las cuentas",
+                                    "Sí, si es compleja",
+                                    "Solo para cuentas no importantes"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            },
+                            {
+                                "question": "¿Qué información NO debes usar en una contraseña?",
+                                "options": [
+                                    "Símbolos aleatorios",
+                                    "Tu fecha de nacimiento",
+                                    "Números aleatorios",
+                                    "Letras mezcladas"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "phishing",
+                    "title": "Prevención de Phishing",
+                    "lessons": [
+                        {
+                            "title": "¿Qué es el Phishing?",
+                            "content": "El phishing es un ataque donde los criminales se hacen pasar por entidades legítimas para robar información confidencial como contraseñas, datos bancarios o información personal.\n\n**Señales de alerta:**\n- Correos con urgencia extrema\n- Errores ortográficos y gramaticales\n- Remitentes desconocidos o sospechosos\n- Enlaces que no coinciden con el destino\n- Solicitudes de información confidencial"
+                        },
+                        {
+                            "title": "Cómo Protegerte",
+                            "content": "La mejor defensa contra el phishing es la educación y la precaución.\n\n**Mejores prácticas:**\n- Verifica siempre el remitente\n- No hagas clic en enlaces sospechosos\n- Escribe URLs directamente en el navegador\n- Usa autenticación de dos factores\n- Reporta correos sospechosos"
+                        }
+                    ],
+                    "quiz": {
+                        "questions": [
+                            {
+                                "question": "¿Qué es el phishing?",
+                                "options": [
+                                    "Un tipo de virus",
+                                    "Un engaño para robar información",
+                                    "Un programa antivirus",
+                                    "Una red social"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            },
+                            {
+                                "question": "Si recibes un correo urgente pidiendo tu contraseña, debes:",
+                                "options": [
+                                    "Responder inmediatamente",
+                                    "Ignorarlo y reportarlo",
+                                    "Dar solo parte de la información",
+                                    "Reenviarlo a tus compañeros"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            },
+                            {
+                                "question": "¿Cuál es una señal de un correo de phishing?",
+                                "options": [
+                                    "Viene de tu jefe",
+                                    "Tiene el logo de la empresa",
+                                    "Crea urgencia artificial",
+                                    "Está bien escrito"
+                                ],
+                                "correctAnswer": 2,
+                                "points": 10
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "data-protection",
+                    "title": "Protección de Datos",
+                    "lessons": [
+                        {
+                            "title": "Datos Sensibles",
+                            "content": "Los datos sensibles incluyen información personal, financiera, médica o cualquier dato que pueda causar daño si se divulga.\n\n**Tipos de datos sensibles:**\n- Información personal identificable (PII)\n- Datos financieros\n- Información médica\n- Secretos comerciales\n- Credenciales de acceso"
+                        },
+                        {
+                            "title": "Mejores Prácticas",
+                            "content": "Proteger los datos es responsabilidad de todos en la organización.\n\n**Acciones clave:**\n- Cifra información sensible\n- Usa redes seguras (evita WiFi público)\n- Bloquea tu dispositivo al alejarte\n- No compartas credenciales\n- Destruye documentos confidenciales adecuadamente"
+                        }
+                    ],
+                    "quiz": {
+                        "questions": [
+                            {
+                                "question": "¿Qué debes hacer con documentos confidenciales que ya no necesitas?",
+                                "options": [
+                                    "Tirarlos a la basura",
+                                    "Destruirlos adecuadamente",
+                                    "Dejarlos en tu escritorio",
+                                    "Darlos a cualquier persona"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            },
+                            {
+                                "question": "¿Es seguro usar WiFi público para acceder a datos de la empresa?",
+                                "options": [
+                                    "Sí, siempre",
+                                    "No, a menos que uses VPN",
+                                    "Sí, si es gratis",
+                                    "Solo para redes sociales"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            },
+                            {
+                                "question": "¿Qué es información personal identificable (PII)?",
+                                "options": [
+                                    "Solo tu nombre",
+                                    "Datos que pueden identificarte",
+                                    "Tu color favorito",
+                                    "Tu comida preferida"
+                                ],
+                                "correctAnswer": 1,
+                                "points": 10
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "achievements": [
+        {
+            "id": "first-course",
+            "title": "Primer Paso",
+            "description": "Completa tu primera capacitación",
+            "icon": "award",
+            "color": "#4facfe"
+        },
+        {
+            "id": "perfect-score",
+            "title": "Perfeccionista",
+            "description": "Obtén 100% en un cuestionario",
+            "icon": "star",
+            "color": "#ffd700"
+        },
+        {
+            "id": "all-soft-skills",
+            "title": "Maestro de Habilidades Blandas",
+            "description": "Completa todos los módulos de Habilidades Blandas",
+            "icon": "users",
+            "color": "#667eea"
+        },
+        {
+            "id": "all-security",
+            "title": "Guardián de la Seguridad",
+            "description": "Completa todos los módulos de Seguridad de la Información",
+            "icon": "shield",
+            "color": "#f5576c"
+        },
+        {
+            "id": "top-scorer",
+            "title": "Élite",
+            "description": "Alcanza el top 3 del ranking",
+            "icon": "trophy",
+            "color": "#ffd700"
+        },
+        {
+            "id": "all-courses",
+            "title": "Completista",
+            "description": "Completa todas las capacitaciones disponibles",
+            "icon": "check-circle",
+            "color": "#00f2fe"
+        }
+    ]
+}
