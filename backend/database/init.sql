@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
   dni VARCHAR(8) UNIQUE NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin', 'auditor', 'user') DEFAULT 'user',
   is_verified BOOLEAN DEFAULT FALSE,
   verification_token VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

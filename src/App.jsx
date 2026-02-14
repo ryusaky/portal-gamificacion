@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, BookOpen, Trophy, Award, Menu, X, LogOut } from 'lucide-react';
+import { Home, BookOpen, Trophy, Award, Menu, X, LogOut, Shield } from 'lucide-react';
 import coursesData from './data/courses.json';
 import { saveToken, getToken, removeToken } from './utils/api';
 import { getAchievements } from './utils/storage';
@@ -13,6 +13,7 @@ import CourseViewer from './components/CourseViewer';
 import Quiz from './components/Quiz';
 import Leaderboard from './components/Leaderboard';
 import AchievementBadge from './components/AchievementBadge';
+import AdminDashboard from './components/AdminDashboard';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -50,7 +51,8 @@ function App() {
         setUser({
           id: payload.userId,
           username: payload.username,
-          email: payload.email
+          email: payload.email,
+          role: payload.role
         });
       } catch (error) {
         // Invalid token, clear it
@@ -158,6 +160,10 @@ function App() {
     { id: 'leaderboard', label: 'Ranking', icon: Trophy },
     { id: 'achievements', label: 'Logros', icon: Award }
   ];
+
+  if (user && (user.role === 'admin' || user.role === 'auditor')) {
+    navItems.push({ id: 'admin', label: 'Administración', icon: Shield });
+  }
 
   return (
     <div style={{ minHeight: '100vh' }}>
@@ -414,6 +420,17 @@ function App() {
                   })}
                 </div>
               </div>
+            </motion.div>
+          )}
+
+          {currentView === 'admin' && (
+            <motion.div
+              key="admin"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              <AdminDashboard />
             </motion.div>
           )}
         </AnimatePresence>

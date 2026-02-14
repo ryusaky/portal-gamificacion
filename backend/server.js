@@ -3,6 +3,9 @@ const cors = require('cors');
 require('dotenv').config();
 
 const authRoutes = require('./routes/auth.routes');
+const userRoutes = require('./routes/user.routes');
+const adminRoutes = require('./routes/admin.routes');
+const { startMaintenanceTasks } = require('./services/maintenance.service');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -20,6 +23,8 @@ app.use((req, res, next) => {
 
 // Rutas
 app.use('/api/auth', authRoutes);
+app.use('/api/user', userRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Ruta de prueba
 app.get('/api/health', (req, res) => {
@@ -52,6 +57,9 @@ app.listen(PORT, () => {
     console.log(`\n🚀 Servidor backend iniciado en puerto ${PORT}`);
     console.log(`📡 API disponible en: http://localhost:${PORT}/api`);
     console.log(`🏥 Health check: http://localhost:${PORT}/api/health\n`);
+
+    // Iniciar tareas de mantenimiento
+    startMaintenanceTasks();
 });
 
 module.exports = app;

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle, XCircle, Loader } from 'lucide-react';
 import { verifyEmail } from '../utils/api';
@@ -7,14 +7,20 @@ export default function VerifyEmail({ token, onVerified }) {
     const [status, setStatus] = useState('loading'); // 'loading', 'success', 'error'
     const [message, setMessage] = useState('');
     const [username, setUsername] = useState('');
+    const hasCalled = useRef(false);
 
     useEffect(() => {
+        // Evitar doble llamada en React StrictMode (desarrollo)
+        if (hasCalled.current) return;
+
         const verify = async () => {
             if (!token) {
                 setStatus('error');
                 setMessage('Token de verificación no encontrado');
                 return;
             }
+
+            hasCalled.current = true;
 
             try {
                 const result = await verifyEmail(token);

@@ -142,7 +142,8 @@ exports.login = async (req, res) => {
             {
                 userId: user.id,
                 username: user.username,
-                email: user.email
+                email: user.email,
+                role: user.role
             },
             process.env.JWT_SECRET,
             { expiresIn: '24h' }
@@ -156,7 +157,8 @@ exports.login = async (req, res) => {
                 username: user.username,
                 nombres: user.nombres,
                 apellidos: user.apellidos,
-                email: user.email
+                email: user.email,
+                role: user.role
             }
         });
 
@@ -195,6 +197,19 @@ exports.verifyEmail = async (req, res) => {
         }
 
         const user = users[0];
+
+        // Verificar expiración (24 horas)
+        const createdAt = new Date(user.created_at);
+        const now = new Date();
+        const hoursSinceCreation = (now - createdAt) / (1000 * 60 * 60);
+
+        if (hoursSinceCreation > 24) {
+            return res.status(400).json({
+                success: false,
+                error: 'El enlace de verificación ha expirado (validez de 24h). Por favor, solicita uno nuevo.',
+                expired: true
+            });
+        }
 
         // Si ya está verificado
         if (user.is_verified) {
@@ -263,8 +278,9 @@ exports.resendVerification = async (req, res) => {
         // Generar nuevo token
         const verificationToken = crypto.randomBytes(32).toString('hex');
 
+        // Actualizamos el token y el created_at para resetear la ventana de 24h
         await db.query(
-            'UPDATE users SET verification_token = ? WHERE id = ?',
+            'UPDATE users SET verification_token = ?, created_at = NOW() WHERE id = ?',
             [verificationToken, user.id]
         );
 

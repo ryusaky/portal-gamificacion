@@ -1,6 +1,6 @@
 # Sistema de Capacitación con Backend MySQL
 
-Aplicación web completa de capacitación con backend Node.js/Express, base de datos MySQL, y verificación de cuenta por email.
+Aplicación web completa de capacitación con backend Node.js/Express, base de datos MySQL, verificación de cuenta por email, sistema de roles (RBAC) y panel de administración.
 
 ## 📋 Requisitos Previos
 
@@ -134,7 +134,22 @@ El frontend estará disponible en: http://localhost:5173/
 - dni: VARCHAR(8) UNIQUE
 - email: VARCHAR(100) UNIQUE
 - password_hash: VARCHAR(255)
+- role: ENUM('admin', 'auditor', 'user') (default: 'user')
 - is_verified: BOOLEAN (default: FALSE)
+...
+```
+
+## 👥 Roles y Permisos
+
+El sistema implementa un control de acceso basado en roles (RBAC) para proteger las operaciones críticas:
+
+| Rol | Descripción | Permisos Clave |
+| :--- | :--- | :--- |
+| **Administrador** (`admin`) | Gestión total del sistema | Crear/Editar/Eliminar usuarios, asignar roles, saltar verificación. |
+| **Auditor** (`auditor`) | Acceso de consulta profesional | Listar usuarios, ver perfiles, consultar reportes (sólo lectura). |
+| **Usuario** (`user`) | Usuario final | Realizar capacitaciones, ver su propio progreso y logros. |
+
+---
 - verification_token: VARCHAR(255)
 - created_at: TIMESTAMP
 - verified_at: TIMESTAMP
@@ -177,6 +192,18 @@ El frontend estará disponible en: http://localhost:5173/
   "email": "juan@empresa.com"
 }
 ```
+
+### Usuarios (Protegido)
+
+**GET** `/api/user/profile` - Obtiene el perfil del usuario autenticado.
+
+### Administración (Admin/Auditor)
+
+**GET** `/api/admin/users` - Lista todos los usuarios (Accesible por Admin y Auditor).
+
+**POST** `/api/admin/users` - Crea un usuario directamente (Solo Admin).
+**PUT** `/api/admin/users/:id` - Actualiza rol o estado de verificación (Solo Admin).
+**DELETE** `/api/admin/users/:id` - Elimina un usuario (Solo Admin).
 
 ## 🧪 Pruebas
 
@@ -221,43 +248,55 @@ curl -X POST http://localhost:3001/api/auth/register \
 - Revisar logs del backend para más detalles
 
 ### Error: "Token inválido o expirado"
-- El token de verificación puede haber expirado
-- Usar la opción "Reenviar email de verificación"
+- El token de verificación expira después de **24 horas**.
+- Usar la opción "Reenviar email de verificación" desde el login para generar uno nuevo.
+
+### Limpieza de Cuentas
+- Las cuentas no verificadas son eliminadas automáticamente después de **48 horas** de inactividad para liberar datos.
 
 ## 📁 Estructura del Proyecto
 
 ```
-Prueba 1/
 ├── backend/
 │   ├── config/
 │   │   └── db.js                 # Configuración MySQL
 │   ├── controllers/
-│   │   └── auth.controller.js    # Lógica de autenticación
+│   │   ├── auth.controller.js    # Lógica de auth y registro
+│   │   ├── admin.controller.js   # Gestión de usuarios (Admin)
+│   │   └── user.controller.js    # Perfil de usuario
+│   ├── middleware/
+│   │   ├── auth.middleware.js    # Verificación de JWT
+│   │   └── role.middleware.js    # Control de acceso por roles (RBAC)
 │   ├── routes/
-│   │   └── auth.routes.js        # Rutas de API
+│   │   ├── auth.routes.js        # Rutas públicas de auth
+│   │   ├── admin.routes.js       # Rutas protegidas de admin
+│   │   └── user.routes.js        # Rutas protegidas de usuario
 │   ├── services/
-│   │   └── email.service.js      # Servicio de email
+│   │   ├── email.service.js      # Servicio de email
+│   │   └── maintenance.service.js # Limpieza automática (48h)
 │   ├── database/
 │   │   └── init.sql              # Script de inicialización
 │   ├── .env                      # Variables de entorno
-│   ├── package.json
-│   └── server.js                 # Servidor Express
+│   └── server.js                 # Servidor Express y tareas prog.
 ├── src/
 │   ├── components/
+│   │   ├── AdminDashboard.jsx    # Panel de control Admin/Auditor
 │   │   ├── Login.jsx
 │   │   ├── Register.jsx
-│   │   ├── VerifyEmail.jsx       # Nuevo
 │   │   └── ...
 │   ├── utils/
-│   │   └── api.js                # Cliente API
+│   │   └── api.js                # Cliente API con authFetch
 │   └── App.jsx
-└── README.md                     # Este archivo
+└── README.md
 ```
 
 ## 🔐 Seguridad
 
 - ✅ Contraseñas hasheadas con bcrypt
-- ✅ Tokens JWT para sesiones
+- ✅ Tokens JWT para sesiones (Bearer Token)
+- ✅ Control de Acceso basado en Roles (RBAC)
+- ✅ Middleware de autorización en rutas privadas
+- ✅ Expiración de tokens de verificación (24h)
 - ✅ Validación de entrada en backend
 - ✅ Verificación de email obligatoria
 - ✅ CORS configurado

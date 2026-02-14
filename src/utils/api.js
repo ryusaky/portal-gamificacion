@@ -42,10 +42,54 @@ export const login = async (username, password) => {
             throw new Error(data.error || 'Error al iniciar sesión');
         }
 
+        // Guardar token y datos automáticamente
+        if (data.token) {
+            saveToken(data.token);
+            saveUserData(data.user);
+        }
+
         return data;
     } catch (error) {
         throw error;
     }
+};
+
+// Wrapper para fetch con autenticación
+export const authFetch = async (endpoint, options = {}) => {
+    const token = getToken();
+
+    const headers = {
+        'Content-Type': 'application/json',
+        ...options.headers
+    };
+
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${API_URL}${endpoint}`, {
+        ...options,
+        headers
+    });
+
+    if (response.status === 401) {
+        removeToken();
+        window.location.href = '/login';
+        throw new Error('Sesión expirada');
+    }
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Error en la petición');
+    }
+
+    return data;
+};
+
+// Obtener perfil (ejemplo de uso)
+export const getUserProfile = () => {
+    return authFetch('/user/profile');
 };
 
 // Verificar email
@@ -62,6 +106,45 @@ export const verifyEmail = async (token) => {
     } catch (error) {
         throw error;
     }
+};
+
+// Guardar información del usuario
+export const saveUserData = (user) => {
+    localStorage.setItem('user_data', JSON.stringify(user));
+};
+
+// Obtener información del usuario
+export const getUserData = () => {
+    const data = localStorage.getItem('user_data');
+    return data ? JSON.parse(data) : null;
+};
+
+// Admin: Obtener todos los usuarios
+export const getAllUsers = () => {
+    return authFetch('/admin/users');
+};
+
+// Admin: Crear usuario
+export const adminCreateUser = (userData) => {
+    return authFetch('/admin/users', {
+        method: 'POST',
+        body: JSON.stringify(userData)
+    });
+};
+
+// Admin: Actualizar usuario
+export const adminUpdateUser = (id, data) => {
+    return authFetch(`/admin/users/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data)
+    });
+};
+
+// Admin: Eliminar usuario
+export const adminDeleteUser = (id) => {
+    return authFetch(`/admin/users/${id}`, {
+        method: 'DELETE'
+    });
 };
 
 // Reenviar email de verificación
