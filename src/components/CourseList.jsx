@@ -1,15 +1,12 @@
 import { motion } from 'framer-motion';
 import { Users, Shield, CheckCircle, Lock } from 'lucide-react';
-import { getProgress } from '../utils/storage';
 
 const iconMap = {
     users: Users,
     shield: Shield
 };
 
-export default function CourseList({ courses, onSelectCourse }) {
-    const progress = getProgress();
-
+export default function CourseList({ courses, progress, onSelectCourse }) {
     const getCourseProgress = (course) => {
         const courseProgress = progress[course.id] || {};
         const completedModules = Object.values(courseProgress).filter(m => m.completed).length;
@@ -23,10 +20,7 @@ export default function CourseList({ courses, onSelectCourse }) {
 
     return (
         <div className="container">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-            >
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                 <h1 className="mb-2">Capacitaciones Disponibles</h1>
                 <p className="mb-4">Selecciona una capacitación para comenzar tu aprendizaje</p>
 
@@ -53,7 +47,7 @@ export default function CourseList({ courses, onSelectCourse }) {
                                             width: '60px',
                                             height: '60px',
                                             borderRadius: 'var(--radius-md)',
-                                            background: `linear-gradient(135deg, ${course.color}, ${course.color}dd)`,
+                                            background: `linear-gradient(135deg, ${course.color || '#3b82f6'}, ${(course.color || '#3b82f6')}dd)`,
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center'
@@ -70,15 +64,13 @@ export default function CourseList({ courses, onSelectCourse }) {
                                 </div>
 
                                 <h3 className="mb-2">{course.title}</h3>
-                                <p className="mb-3" style={{ fontSize: '0.9rem' }}>
+                                <p className="mb-3" style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
                                     {course.description}
                                 </p>
 
                                 <div className="mb-2">
                                     <div className="flex-between mb-1">
-                                        <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                                            Progreso
-                                        </span>
+                                        <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Progreso</span>
                                         <span style={{ fontSize: '0.85rem', fontWeight: 'bold' }}>
                                             {courseProgress.completed}/{courseProgress.total} módulos
                                         </span>
@@ -89,16 +81,12 @@ export default function CourseList({ courses, onSelectCourse }) {
                                             initial={{ width: 0 }}
                                             animate={{ width: `${courseProgress.percentage}%` }}
                                             transition={{ duration: 1, delay: index * 0.1 + 0.3 }}
+                                            style={{ background: course.color }}
                                         />
                                     </div>
                                 </div>
 
-                                <div style={{
-                                    marginTop: '1rem',
-                                    display: 'flex',
-                                    gap: '0.5rem',
-                                    flexWrap: 'wrap'
-                                }}>
+                                <div style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                                     {course.modules.map(module => {
                                         const isCompleted = progress[course.id]?.[module.id]?.completed;
                                         return (
@@ -107,10 +95,11 @@ export default function CourseList({ courses, onSelectCourse }) {
                                                 className="badge"
                                                 style={{
                                                     background: isCompleted
-                                                        ? `linear-gradient(135deg, ${course.color}, ${course.color}dd)`
-                                                        : 'var(--bg-card)',
+                                                        ? `linear-gradient(135deg, ${course.color || '#3b82f6'}, ${(course.color || '#3b82f6')}dd)`
+                                                        : 'rgba(255,255,255,0.05)',
                                                     fontSize: '0.75rem',
-                                                    padding: '0.25rem 0.75rem'
+                                                    padding: '0.25rem 0.75rem',
+                                                    color: isCompleted ? 'white' : 'var(--text-secondary)'
                                                 }}
                                             >
                                                 {isCompleted ? <CheckCircle size={12} /> : <Lock size={12} />}

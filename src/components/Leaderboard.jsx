@@ -1,19 +1,47 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Medal, TrendingUp, Award } from 'lucide-react';
-import { getLeaderboard, getUserRank } from '../utils/storage';
+import { Trophy, Medal, TrendingUp, Award, Loader } from 'lucide-react';
+import { getLeaderboard, getUserStats } from '../utils/api';
 import { getRankBadge } from '../utils/scoring';
 
 export default function Leaderboard({ user }) {
-    const leaderboard = getLeaderboard(10);
-    const userRank = getUserRank(user.name);
+    const [leaderboard, setLeaderboard] = useState([]);
+    const [userStats, setUserStats] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchLeaderboardData = async () => {
+            try {
+                setLoading(true);
+                const [lbData, statsData] = await Promise.all([
+                    getLeaderboard(),
+                    getUserStats()
+                ]);
+                setLeaderboard(lbData.leaderboard || []);
+                setUserStats(statsData.stats);
+            } catch (error) {
+                console.error('Error fetching leaderboard:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchLeaderboardData();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="container flex-center" style={{ height: '50vh' }}>
+                <Loader className="animate-spin" size={48} color="var(--primary)" />
+            </div>
+        );
+    }
+
+    const userRank = userStats?.rank;
     const userInTop10 = userRank && userRank <= 10;
 
     return (
         <div className="container">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-            >
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="text-center mb-4">
                     <h1 className="mb-2">
                         <Trophy size={40} style={{ display: 'inline', marginRight: '0.5rem', color: '#ffd700' }} />
@@ -65,7 +93,7 @@ export default function Leaderboard({ user }) {
                             {leaderboard.map((entry, index) => {
                                 const rank = index + 1;
                                 const badge = getRankBadge(rank);
-                                const isCurrentUser = entry.userName === user.name;
+                                const isCurrentUser = entry.userName === user.username;
 
                                 return (
                                     <motion.div
@@ -122,49 +150,24 @@ export default function Leaderboard({ user }) {
 
                                                 <div>
                                                     <div className="flex" style={{ alignItems: 'center', gap: '0.5rem' }}>
-                                                        <h3 style={{ marginBottom: '0.25rem' }}>
-                                                            {entry.userName}
-                                                        </h3>
+                                                        <h3 style={{ marginBottom: '0.25rem' }}>{entry.userName}</h3>
                                                         {isCurrentUser && (
-                                                            <span
-                                                                className="badge"
-                                                                style={{
-                                                                    fontSize: '0.7rem',
-                                                                    padding: '0.25rem 0.5rem',
-                                                                    background: 'var(--primary-gradient)'
-                                                                }}
-                                                            >
+                                                            <span className="badge" style={{ fontSize: '0.7rem', padding: '0.25rem 0.5rem', background: 'var(--primary-gradient)' }}>
                                                                 Tú
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <p style={{
-                                                        fontSize: '0.85rem',
-                                                        color: 'var(--text-secondary)',
-                                                        marginBottom: 0
-                                                    }}>
+                                                    <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: 0 }}>
                                                         {entry.completedModules} {entry.completedModules === 1 ? 'módulo completado' : 'módulos completados'}
                                                     </p>
                                                 </div>
                                             </div>
 
                                             <div style={{ textAlign: 'right' }}>
-                                                <div
-                                                    style={{
-                                                        fontSize: '1.75rem',
-                                                        fontWeight: 'bold',
-                                                        background: badge.gradient,
-                                                        WebkitBackgroundClip: 'text',
-                                                        WebkitTextFillColor: 'transparent'
-                                                    }}
-                                                >
+                                                <div style={{ fontSize: '1.75rem', fontWeight: 'bold', background: badge.gradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                                                     {entry.totalScore}
                                                 </div>
-                                                <p style={{
-                                                    fontSize: '0.85rem',
-                                                    color: 'var(--text-secondary)',
-                                                    marginBottom: 0
-                                                }}>
+                                                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: 0 }}>
                                                     {entry.percentage}% promedio
                                                 </p>
                                             </div>
@@ -177,12 +180,7 @@ export default function Leaderboard({ user }) {
                 </div>
 
                 {!userInTop10 && userRank && leaderboard.length >= 10 && (
-                    <motion.div
-                        className="glass-card mt-3"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        style={{ textAlign: 'center' }}
-                    >
+                    <motion.div className="glass-card mt-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ textAlign: 'center' }}>
                         <p style={{ color: 'var(--text-secondary)' }}>
                             💡 <strong>Consejo:</strong> Completa más módulos con altas calificaciones para subir en el ranking
                         </p>

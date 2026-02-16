@@ -1,12 +1,28 @@
 import React, { useState, useEffect } from 'react';
-import { getAllUsers, adminCreateUser, adminUpdateUser, adminDeleteUser, getUserData } from '../utils/api';
+import { motion, AnimatePresence } from 'framer-motion';
+import { UserPlus, Users, Trash2, Shield, Search, AlertCircle, CheckCircle, BookOpen, Plus, X, UserCheck } from 'lucide-react';
+import {
+    getAllUsers, adminUpdateUser, adminDeleteUser,
+    getCourseAssignments, adminAssignCourse, adminRemoveAssignment, getUserData,
+    adminGetCourses
+} from '../utils/api';
+import './AdminDashboard.css';
 
-const AdminDashboard = () => {
+const AdminDashboard = ({ onDataRefresh }) => {
+    const [activeTab, setActiveTab] = useState('users'); // 'users' or 'courses'
     const [users, setUsers] = useState([]);
+    const [courses, setCourses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
     const [currentUser, setCurrentUser] = useState(getUserData());
+    const [searchTerm, setSearchTerm] = useState('');
+
+    // Gestión de Cursos
+    const [selectedCourse, setSelectedCourse] = useState(null);
+    const [courseAssignments, setCourseAssignments] = useState([]);
+    const [assignmentLoading, setAssignmentLoading] = useState(false);
+    const [selectedUsersForAssignment, setSelectedUsersForAssignment] = useState([]);
 
     // Formulario para nuevo usuario
     const [showCreateForm, setShowCreateForm] = useState(false);
@@ -24,8 +40,12 @@ const AdminDashboard = () => {
     const isAdmin = currentUser?.role === 'admin';
 
     useEffect(() => {
-        fetchUsers();
-    }, []);
+        if (activeTab === 'users') {
+            fetchUsers();
+        } else {
+            fetchCourses();
+        }
+    }, [activeTab]);
 
     const fetchUsers = async () => {
         try {
@@ -41,8 +61,24 @@ const AdminDashboard = () => {
         }
     };
 
+    const fetchCourses = async () => {
+        try {
+            setLoading(true);
+            const data = await adminGetCourses();
+            if (data.success) {
+                setCourses(data.courses);
+            }
+        } catch (err) {
+            setError('Error al cargar cursos: ' + err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const handleCreateUser = async (e) => {
         e.preventDefault();
+        setError('');
+        setSuccess('');
         try {
             const data = await adminCreateUser(newUser);
             if (data.success) {
@@ -62,6 +98,7 @@ const AdminDashboard = () => {
             if (data.success) {
                 setSuccess('Usuario actualizado');
                 fetchUsers();
+                setTimeout(() => setSuccess(''), 3000);
             }
         } catch (err) {
             setError('Error al actualizar: ' + err.message);
@@ -81,184 +118,366 @@ const AdminDashboard = () => {
         }
     };
 
-    if (loading) return <div className="admin-container">Cargando...</div>;
+    // Funciones de Asignación
+    const handleSelectCourse = async (course) => {
+        setSelectedCourse(course);
+        setAssignmentLoading(true);
+        try {
+            const data = await getCourseAssignments(course.dbId);
+            if (data.success) {
+                setCourseAssignments(data.assignments);
+            }
+            // Resetear selección de usuarios
+            setSelectedUsersForAssignment([]);
+        } catch (err) {
+            setError('Error al cargar asignaciones: ' + err.message);
+        } finally {
+            setAssignmentLoading(false);
+        }
+    };
+
+    const handleAssignCourse = async () => {
+        if (selectedUsersForAssignment.length === 0) return;
+        setAssignmentLoading(true);
+        try {
+            const data = await adminAssignCourse(selectedCourse.dbId, selectedUsersForAssignment);
+            if (data.success) {
+                setSuccess(`${selectedUsersForAssignment.length} usuarios asignados correctamente`);
+                handleSelectCourse(selectedCourse); // Recargar asignaciones
+                if (onDataRefresh) onDataRefresh(); // Refrescar catálogo global
+            }
+        } catch (err) {
+            setError('Error al asignar: ' + err.message);
+        } finally {
+            setAssignmentLoading(false);
+        }
+    };
+
+    const handleRemoveAssignment = async (userId) => {
+        if (!window.confirm('¿Remover este curso del plan del usuario?')) return;
+        try {
+            const data = await adminRemoveAssignment(userId, selectedCourse.dbId);
+            if (data.success) {
+                setSuccess('Asignación removida');
+                handleSelectCourse(selectedCourse); // Recargar
+                if (onDataRefresh) onDataRefresh(); // Refrescar catálogo global
+            }
+        } catch (err) {
+            setError('Error al remover: ' + err.message);
+        }
+    };
+
+    const toggleUserSelection = (userId) => {
+        setSelectedUsersForAssignment(prev =>
+            prev.includes(userId)
+                ? prev.filter(id => id !== userId)
+                : [...prev, userId]
+        );
+    };
+
+    const filteredUsers = users.filter(user =>
+        user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        `${user.nombres} ${user.apellidos}`.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    // Usuarios que NO están asignados al curso seleccionado (todos los roles permitidos)
+    const availableUsersForCourse = users.filter(user =>
+        !courseAssignments.some(a => a.id === user.id)
+    );
+
+    if (loading && !selectedCourse) return (
+        <div className="flex-center" style={{ height: '50vh' }}>
+            <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}>
+                <Shield size={48} color="var(--accent-blue)" />
+            </motion.div>
+        </div>
+    );
 
     return (
-        <div className="admin-container">
-            <h1>Panel de Administración</h1>
-
-            {error && <div className="error-banner">{error}</div>}
-            {success && <div className="success-banner">{success}</div>}
-
-            <div className="admin-actions">
-                {isAdmin && (
-                    <button onClick={() => setShowCreateForm(!showCreateForm)} className="btn-primary">
-                        {showCreateForm ? 'Cancelar' : 'Crear Nuevo Usuario'}
+        <motion.div
+            className="admin-container"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+        >
+            <div className="admin-header">
+                <div className="flex items-center gap-4">
+                    <Shield className="text-accent-blue" size={32} />
+                    <h1 className="admin-title">Panel Administrativo</h1>
+                </div>
+                <div className="admin-tabs">
+                    <button
+                        className={`tab-btn ${activeTab === 'users' ? 'active' : ''}`}
+                        onClick={() => { setActiveTab('users'); setSelectedCourse(null); }}
+                    >
+                        <Users size={18} /> Usuarios
                     </button>
-                )}
+                    <button
+                        className={`tab-btn ${activeTab === 'courses' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('courses')}
+                    >
+                        <BookOpen size={18} /> Cursos
+                    </button>
+                </div>
             </div>
 
-            {showCreateForm && (
-                <form onSubmit={handleCreateUser} className="admin-form">
-                    <h3>Registro Administrativo</h3>
-                    <div className="form-grid">
-                        <input type="text" placeholder="Usuario" value={newUser.username} onChange={e => setNewUser({ ...newUser, username: e.target.value })} required />
-                        <input type="text" placeholder="Nombres" value={newUser.nombres} onChange={e => setNewUser({ ...newUser, nombres: e.target.value })} required />
-                        <input type="text" placeholder="Apellidos" value={newUser.apellidos} onChange={e => setNewUser({ ...newUser, apellidos: e.target.value })} required />
-                        <input type="text" placeholder="DNI" value={newUser.dni} onChange={e => setNewUser({ ...newUser, dni: e.target.value })} required />
-                        <input type="email" placeholder="Email" value={newUser.email} onChange={e => setNewUser({ ...newUser, email: e.target.value })} required />
-                        <input type="password" placeholder="Contraseña" value={newUser.password} onChange={e => setNewUser({ ...newUser, password: e.target.value })} required />
-                        <select value={newUser.role} onChange={e => setNewUser({ ...newUser, role: e.target.value })}>
-                            <option value="user">Usuario</option>
-                            <option value="auditor">Auditor</option>
-                            <option value="admin">Administrador</option>
-                        </select>
-                    </div>
-                    <button type="submit" className="btn-submit">Guardar Usuario</button>
-                </form>
-            )}
+            <AnimatePresence>
+                {error && (
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="error-banner">
+                        <AlertCircle size={20} /> {error}
+                    </motion.div>
+                )}
+                {success && (
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="success-banner">
+                        <CheckCircle size={20} /> {success}
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
-            <table className="admin-table">
-                <thead>
-                    <tr>
-                        <th>Usuario</th>
-                        <th>Nombre Completo</th>
-                        <th>Email</th>
-                        <th>Rol</th>
-                        <th>Verificado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {users.map(user => (
-                        <tr key={user.id}>
-                            <td>{user.username}</td>
-                            <td>{user.nombres} {user.apellidos}</td>
-                            <td>{user.email}</td>
-                            <td>
-                                {isAdmin ? (
-                                    <select
-                                        value={user.role}
-                                        onChange={(e) => handleUpdateRole(user.id, e.target.value, user.is_verified)}
+            <AnimatePresence mode="wait">
+                {activeTab === 'users' ? (
+                    showCreateForm ? (
+                        <motion.form
+                            key="create-form"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            onSubmit={handleCreateUser}
+                            className="admin-form"
+                        >
+                            <div className="flex-between mb-4">
+                                <h3>Registro de Nuevo Usuario</h3>
+                                <button type="button" onClick={() => setShowCreateForm(false)} className="btn-icon">
+                                    <X size={20} />
+                                </button>
+                            </div>
+                            <div className="form-grid">
+                                <input className="input-field" type="text" placeholder="Usuario" value={newUser.username} onChange={e => setNewUser({ ...newUser, username: e.target.value })} required />
+                                <input className="input-field" type="text" placeholder="Nombres" value={newUser.nombres} onChange={e => setNewUser({ ...newUser, nombres: e.target.value })} required />
+                                <input className="input-field" type="text" placeholder="Apellidos" value={newUser.apellidos} onChange={e => setNewUser({ ...newUser, apellidos: e.target.value })} required />
+                                <input className="input-field" type="text" placeholder="DNI" value={newUser.dni} onChange={e => setNewUser({ ...newUser, dni: e.target.value })} required />
+                                <input className="input-field" type="email" placeholder="Email" value={newUser.email} onChange={e => setNewUser({ ...newUser, email: e.target.value })} required />
+                                <input className="input-field" type="password" placeholder="Contraseña" value={newUser.password} onChange={e => setNewUser({ ...newUser, password: e.target.value })} required />
+                                <select className="input-field" value={newUser.role} onChange={e => setNewUser({ ...newUser, role: e.target.value })}>
+                                    <option value="user">Usuario Final</option>
+                                    <option value="auditor">Auditor</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                            <button type="submit" className="btn btn-primary w-full mt-4">
+                                Crear Usuario 🎉
+                            </button>
+                        </motion.form>
+                    ) : (
+                        <motion.div key="user-list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                            <div className="flex justify-between items-center mb-4">
+                                <div className="search-bar flex-1 max-w-md">
+                                    <Search size={18} />
+                                    <input
+                                        type="text"
+                                        placeholder="Buscar usuarios..."
+                                        value={searchTerm}
+                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                    />
+                                </div>
+                                {isAdmin && (
+                                    <button onClick={() => setShowCreateForm(true)} className="btn btn-primary">
+                                        <UserPlus size={18} /> Nuevo Usuario
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="admin-table-container">
+                                <table className="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Usuario</th>
+                                            <th>Nombre Completo</th>
+                                            <th>Email</th>
+                                            <th>Rol</th>
+                                            <th>Verificado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {filteredUsers.map(user => (
+                                            <tr key={user.id}>
+                                                <td>{user.username}</td>
+                                                <td>{user.nombres} {user.apellidos}</td>
+                                                <td>{user.email}</td>
+                                                <td>
+                                                    {isAdmin ? (
+                                                        <select
+                                                            className="role-select"
+                                                            value={user.role}
+                                                            onChange={(e) => handleUpdateRole(user.id, e.target.value, user.is_verified)}
+                                                        >
+                                                            <option value="user">User</option>
+                                                            <option value="auditor">Auditor</option>
+                                                            <option value="admin">Admin</option>
+                                                        </select>
+                                                    ) : <span className="badge">{user.role}</span>}
+                                                </td>
+                                                <td>
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={!!user.is_verified}
+                                                        disabled={!isAdmin}
+                                                        onChange={(e) => handleUpdateRole(user.id, user.role, e.target.checked)}
+                                                    />
+                                                </td>
+                                                <td>
+                                                    {isAdmin && user.id !== currentUser.id && (
+                                                        <button onClick={() => handleDelete(user.id)} className="btn-delete">
+                                                            <Trash2 size={16} />
+                                                        </button>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </motion.div>
+                    )
+                ) : (
+                    <motion.div key="course-list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                        {!selectedCourse ? (
+                            <div className="course-grid">
+                                {courses.map(course => (
+                                    <motion.div
+                                        key={course.id}
+                                        className="course-card glass-card"
+                                        whileHover={{ scale: 1.02, translateY: -5 }}
+                                        onClick={() => handleSelectCourse(course)}
                                     >
-                                        <option value="user">User</option>
-                                        <option value="auditor">Auditor</option>
-                                        <option value="admin">Admin</option>
-                                    </select>
-                                ) : (
-                                    <span>{user.role}</span>
-                                )}
-                            </td>
-                            <td>
-                                <input
-                                    type="checkbox"
-                                    checked={!!user.is_verified}
-                                    disabled={!isAdmin}
-                                    onChange={(e) => handleUpdateRole(user.id, user.role, e.target.checked)}
-                                />
-                            </td>
-                            <td>
-                                {isAdmin && user.id !== currentUser.id && (
-                                    <button onClick={() => handleDelete(user.id)} className="btn-delete">Eliminar</button>
-                                )}
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+                                        <div className="course-icon" style={{ backgroundColor: `${course.color}20`, color: course.color }}>
+                                            <BookOpen size={24} />
+                                        </div>
+                                        <div className="course-info">
+                                            <h4>{course.title}</h4>
+                                            <p>{course.description}</p>
+                                        </div>
+                                        <div className="course-footer">
+                                            <span className="badge">Gestionar Asignaciones</span>
+                                        </div>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="assignment-view">
+                                <button onClick={() => setSelectedCourse(null)} className="btn btn-secondary mb-4">
+                                    &larr; Volver a Cursos
+                                </button>
 
-            <style>{`
-                .admin-container { padding: 2rem; max-width: 1200px; margin: 0 auto; color: white; background: #0f172a; min-height: 100vh; font-family: 'Inter', sans-serif; }
-                .admin-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 2rem; background: rgba(30, 41, 59, 0.7); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); }
-                .admin-table th, .admin-table td { padding: 1.25rem 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-                .admin-table th { background: rgba(15, 23, 42, 0.5); color: #94a3b8; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
-                .admin-form { background: rgba(30, 41, 59, 0.9); padding: 2rem; border-radius: 12px; margin-top: 1rem; border: 1px solid rgba(59, 130, 246, 0.2); }
-                .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-                
-                /* Estilos para Inputs y Selects */
-                .form-grid input, .admin-table select, .form-grid select { 
-                    padding: 0.75rem 1rem; 
-                    border-radius: 8px; 
-                    border: 1px solid rgba(255, 255, 255, 0.1); 
-                    background: #1e293b; 
-                    color: white; 
-                    font-size: 0.9rem;
-                    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-                    appearance: none;
-                    width: 100%;
-                }
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    {/* Panel de Asignados */}
+                                    <div className="glass-card assignment-panel">
+                                        <div className="flex justify-between items-center mb-4">
+                                            <h3 className="flex items-center gap-2">
+                                                <UserCheck size={20} className="text-accent-blue" />
+                                                Usuarios Asignados
+                                            </h3>
+                                            <span className="badge">{courseAssignments.length} total</span>
+                                        </div>
+                                        <div className="assignment-list">
+                                            {assignmentLoading ? (
+                                                <div className="flex-center p-8"><Shield className="animate-spin" /></div>
+                                            ) : courseAssignments.length > 0 ? (
+                                                <table className="mini-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Usuario</th>
+                                                            <th>Fecha</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {courseAssignments.map(as => (
+                                                            <tr key={as.id}>
+                                                                <td>
+                                                                    <div className="font-bold">{as.username}</div>
+                                                                    <div className="text-xs opacity-60">{as.nombres}</div>
+                                                                </td>
+                                                                <td className="text-xs">
+                                                                    {new Date(as.assigned_at).toLocaleDateString()}
+                                                                </td>
+                                                                <td className="text-right">
+                                                                    {isAdmin && (
+                                                                        <button onClick={() => handleRemoveAssignment(as.id)} className="btn-icon text-error">
+                                                                            <X size={14} />
+                                                                        </button>
+                                                                    )}
+                                                                </td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            ) : (
+                                                <p className="text-center p-8 opacity-60">No hay usuarios asignados a este curso.</p>
+                                            )}
+                                        </div>
+                                    </div>
 
-                /* Flecha personalizada para combos */
-                .admin-table select, .form-grid select {
-                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-                    background-repeat: no-repeat;
-                    background-position: right 0.75rem center;
-                    background-size: 1.25rem;
-                    padding-right: 2.5rem;
-                    cursor: pointer;
-                }
+                                    {/* Panel de Nueva Asignación */}
+                                    {isAdmin && (
+                                        <div className="glass-card assignment-panel highlight">
+                                            <div className="flex justify-between items-center mb-4">
+                                                <h3>Asignar Nuevo Plan</h3>
+                                                <div className="search-mini">
+                                                    <Search size={14} />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Filtrar..."
+                                                        value={searchTerm}
+                                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                                    />
+                                                </div>
+                                            </div>
 
-                .form-grid input:focus, .admin-table select:focus, .form-grid select:focus {
-                    outline: none;
-                    border-color: #3b82f6;
-                    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
-                    background: #1e293b;
-                }
+                                            <div className="selectable-user-list">
+                                                {availableUsersForCourse.length === 0 ? (
+                                                    <p className="text-center p-4 opacity-60">No hay más usuarios disponibles para asignar.</p>
+                                                ) : (
+                                                    availableUsersForCourse
+                                                        .filter(u => `${u.nombres} ${u.username}`.toLowerCase().includes(searchTerm.toLowerCase()))
+                                                        .map(u => (
+                                                            <div
+                                                                key={u.id}
+                                                                className={`user-selection-item ${selectedUsersForAssignment.includes(u.id) ? 'selected' : ''}`}
+                                                                onClick={() => toggleUserSelection(u.id)}
+                                                            >
+                                                                <div className="user-initial">{u.nombres[0]}</div>
+                                                                <div className="user-details">
+                                                                    <strong>{u.nombres} {u.apellidos}</strong>
+                                                                    <span>@{u.username}</span>
+                                                                </div>
+                                                                <div className="checkbox-indicator">
+                                                                    {selectedUsersForAssignment.includes(u.id) ? <CheckCircle size={16} /> : <div className="circle-outline" />}
+                                                                </div>
+                                                            </div>
+                                                        ))
+                                                )}
+                                            </div>
 
-                .btn-primary { background: #3b82f6; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 1rem; transition: all 0.2s; }
-                .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
-                .btn-delete { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
-                .btn-delete:hover { background: #dc2626; }
-                .btn-submit { background: #10b981; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: background 0.2s; }
-                .btn-submit:hover { background: #059669; }
-                .error-banner { background: rgba(239, 68, 68, 0.1); color: #f87171; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid rgba(239, 68, 68, 0.2); }
-                .success-banner { background: rgba(16, 185, 129, 0.1); color: #34d399; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid rgba(16, 185, 129, 0.2); }
-                /* Estilos para Checkbox Personalizado */
-                .admin-table input[type="checkbox"] {
-                    position: relative;
-                    width: 1.5rem;
-                    height: 1.5rem;
-                    cursor: pointer;
-                    appearance: none;
-                    background: #1e293b;
-                    border: 2px solid rgba(255, 255, 255, 0.1);
-                    border-radius: 6px;
-                    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                }
-
-                .admin-table input[type="checkbox"]:checked {
-                    background: #10b981;
-                    border-color: #10b981;
-                }
-
-                .admin-table input[type="checkbox"]:checked::after {
-                    content: "";
-                    width: 0.5rem;
-                    height: 0.8rem;
-                    border: solid white;
-                    border-width: 0 3px 3px 0;
-                    transform: rotate(45deg);
-                    margin-bottom: 2px;
-                }
-
-                .admin-table input[type="checkbox"]:hover:not(:disabled) {
-                    border-color: #3b82f6;
-                    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-                }
-
-                .admin-table input[type="checkbox"]:disabled {
-                    opacity: 0.5;
-                    cursor: not-allowed;
-                    background: #334155;
-                }
-
-                h1 { color: white; font-size: 1.875rem; font-weight: 700; margin-bottom: 2rem; letter-spacing: -0.025em; }
-                h3 { color: #f1f5f9; margin-bottom: 1rem; font-size: 1.125rem; }
-            `}</style>
-        </div>
+                                            <div className="assignment-actions mt-4">
+                                                <button
+                                                    className="btn btn-primary w-full"
+                                                    disabled={selectedUsersForAssignment.length === 0 || assignmentLoading}
+                                                    onClick={handleAssignCourse}
+                                                >
+                                                    {assignmentLoading ? 'Procesando...' : `Asignar a ${selectedUsersForAssignment.length} usuarios`}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </motion.div>
     );
 };
 

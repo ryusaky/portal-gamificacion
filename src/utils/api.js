@@ -108,6 +108,55 @@ export const verifyEmail = async (token) => {
     }
 };
 
+// --- CURSOS Y CONTENIDO ---
+
+// Obtener catálogo de cursos
+export const getCourses = () => {
+    return authFetch('/courses');
+};
+
+// Obtener detalle de un módulo (lecciones + quiz)
+export const getModuleDetails = (courseSlug, moduleSlug) => {
+    return authFetch(`/courses/${courseSlug}/modules/${moduleSlug}`);
+};
+
+// --- PROGRESO Y LOGROS ---
+
+// Obtener progreso del usuario
+export const getUserProgress = () => {
+    return authFetch('/user/progress');
+};
+
+// Guardar progreso de módulo
+export const saveUserProgress = (courseId, moduleId) => {
+    return authFetch('/user/progress', {
+        method: 'POST',
+        body: JSON.stringify({ courseId, moduleId })
+    });
+};
+
+// Guardar puntuación de quiz y obtener logros desbloqueados
+export const saveUserScore = (scoreData) => {
+    return authFetch('/user/scores', {
+        method: 'POST',
+        body: JSON.stringify(scoreData)
+    });
+};
+
+// Obtener logros desbloqueados del usuario
+export const getUserAchievements = () => {
+    return authFetch('/user/achievements');
+};
+
+// Obtener estadísticas del usuario
+export const getUserStats = () => {
+    return authFetch('/user/stats');
+};
+
+export const getLeaderboard = () => {
+    return authFetch('/user/leaderboard');
+};
+
 // Guardar información del usuario
 export const saveUserData = (user) => {
     localStorage.setItem('user_data', JSON.stringify(user));
@@ -119,12 +168,11 @@ export const getUserData = () => {
     return data ? JSON.parse(data) : null;
 };
 
-// Admin: Obtener todos los usuarios
+// --- ADMIN ---
 export const getAllUsers = () => {
     return authFetch('/admin/users');
 };
 
-// Admin: Crear usuario
 export const adminCreateUser = (userData) => {
     return authFetch('/admin/users', {
         method: 'POST',
@@ -132,19 +180,38 @@ export const adminCreateUser = (userData) => {
     });
 };
 
-// Admin: Actualizar usuario
-export const adminUpdateUser = (id, data) => {
-    return authFetch(`/admin/users/${id}`, {
+export const adminUpdateUser = (userId, updateData) => {
+    return authFetch(`/admin/users/${userId}`, {
         method: 'PUT',
-        body: JSON.stringify(data)
+        body: JSON.stringify(updateData)
     });
 };
 
-// Admin: Eliminar usuario
-export const adminDeleteUser = (id) => {
-    return authFetch(`/admin/users/${id}`, {
+export const adminDeleteUser = (userId) => {
+    return authFetch(`/admin/users/${userId}`, {
         method: 'DELETE'
     });
+};
+
+export const adminAssignCourse = (courseId, userIds) => {
+    return authFetch('/admin/assignments', {
+        method: 'POST',
+        body: JSON.stringify({ courseId, userIds })
+    });
+};
+
+export const getCourseAssignments = (courseId) => {
+    return authFetch(`/admin/assignments/course/${courseId}`);
+};
+
+export const adminRemoveAssignment = (userId, courseId) => {
+    return authFetch(`/admin/assignments?userId=${userId}&courseId=${courseId}`, {
+        method: 'DELETE'
+    });
+};
+
+export const adminGetCourses = () => {
+    return authFetch('/admin/courses');
 };
 
 // Reenviar email de verificación

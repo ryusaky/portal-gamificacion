@@ -13,11 +13,15 @@
                     "lessons": [
                         {
                             "title": "Fundamentos de la Comunicación",
-                            "content": "La comunicación efectiva es la base de todas las relaciones profesionales exitosas. Implica no solo transmitir información claramente, sino también escuchar activamente y comprender las perspectivas de los demás.\n\n**Elementos clave:**\n- Claridad en el mensaje\n- Escucha activa\n- Empatía\n- Lenguaje corporal apropiado\n- Feedback constructivo"
+                            "content": "La comunicación efectiva es la base de todas las relaciones profesionales exitosas. Implica no solo transmitir información claramente, sino también escuchar activamente y comprender las perspectivas de los demás.\n\n**Elementos clave:**\n- Claridad en el mensaje\n- Escucha activa\n- Empatía\n- Lenguaje corporal apropiado\n- Feedback constructivo",
+                            "video_url": "https://www.youtube.com/embed/LqUqU6Zl2f8",
+                            "video_duration": 225
                         },
                         {
                             "title": "Comunicación Verbal y No Verbal",
-                            "content": "El 93% de la comunicación es no verbal. Tu tono de voz, postura y expresiones faciales comunican tanto o más que tus palabras.\n\n**Consejos prácticos:**\n- Mantén contacto visual\n- Usa un tono de voz apropiado\n- Sé consciente de tu lenguaje corporal\n- Adapta tu estilo según la audiencia"
+                            "content": "El 93% de la comunicación es no verbal. Tu tono de voz, postura y expresiones faciales comunican tanto o más que tus palabras.\n\n**Consejos prácticos:**\n- Mantén contacto visual\n- Usa un tono de voz apropiado\n- Sé consciente de tu lenguaje corporal\n- Adapta tu estilo según la audiencia",
+                            "video_url": "https://www.youtube.com/embed/gL20j3l4-n8",
+                            "video_duration": 252
                         }
                     ],
                     "quiz": {
@@ -64,11 +68,15 @@
                     "lessons": [
                         {
                             "title": "Colaboración Efectiva",
-                            "content": "El trabajo en equipo exitoso requiere confianza, comunicación abierta y objetivos compartidos. Cada miembro aporta habilidades únicas que fortalecen al grupo.\n\n**Principios fundamentales:**\n- Respeto mutuo\n- Responsabilidad compartida\n- Comunicación transparente\n- Resolución constructiva de conflictos"
+                            "content": "El trabajo en equipo exitoso requiere confianza, comunicación abierta y objetivos compartidos. Cada miembro aporta habilidades únicas que fortalecen al grupo.\n\n**Principios fundamentales:**\n- Respeto mutuo\n- Responsabilidad compartida\n- Comunicación transparente\n- Resolución constructiva de conflictos",
+                            "video_url": "https://www.youtube.com/embed/yXJb-zjvk9k",
+                            "video_duration": 293
                         },
                         {
                             "title": "Roles en el Equipo",
-                            "content": "Cada persona en un equipo tiene fortalezas diferentes. Reconocer y valorar estos roles diversos es clave para el éxito colectivo.\n\n**Tipos de roles:**\n- Líder: Guía y motiva\n- Facilitador: Mantiene la armonía\n- Innovador: Aporta ideas creativas\n- Ejecutor: Completa tareas eficientemente"
+                            "content": "Cada persona en un equipo tiene fortalezas diferentes. Reconocer y valorar estos roles diversos es clave para el éxito colectivo.\n\n**Tipos de roles:**\n- Líder: Guía y motiva\n- Facilitador: Mantiene la armonía\n- Innovador: Aporta ideas creativas\n- Ejecutor: Completa tareas eficientemente",
+                            "video_url": "https://www.youtube.com/embed/6_H69P8pC0I",
+                            "video_duration": 240
                         }
                     ],
                     "quiz": {
@@ -115,7 +123,9 @@
                     "lessons": [
                         {
                             "title": "Liderazgo Efectivo",
-                            "content": "Un buen líder inspira, motiva y empodera a su equipo. El liderazgo no se trata de autoridad, sino de influencia positiva y ejemplo.\n\n**Características de un líder:**\n- Visión clara\n- Integridad\n- Capacidad de inspirar\n- Toma de decisiones efectiva\n- Desarrollo de otros"
+                            "content": "Un buen líder inspira, motiva y empodera a su equipo. El liderazgo no se trata de autoridad, sino de influencia positiva y ejemplo.\n\n**Características de un líder:**\n- Visión clara\n- Integridad\n- Capacidad de inspirar\n- Toma de decisiones efectiva\n- Desarrollo de otros",
+                            "video_url": "https://www.youtube.com/embed/szX7-7MAnuY",
+                            "video_duration": 300
                         }
                     ],
                     "quiz": {
@@ -160,11 +170,15 @@
                     "lessons": [
                         {
                             "title": "Contraseñas Seguras",
-                            "content": "Las contraseñas son la primera línea de defensa contra accesos no autorizados. Una contraseña débil puede comprometer toda la seguridad de la organización.\n\n**Características de una contraseña segura:**\n- Mínimo 12 caracteres\n- Combinación de mayúsculas, minúsculas, números y símbolos\n- No usar información personal\n- Única para cada cuenta\n- Cambiarla periódicamente"
+                            "content": "Las contraseñas son la primera línea de defensa contra accesos no autorizados. Una contraseña débil puede comprometer toda la seguridad de la organización.\n\n**Características de una contraseña segura:**\n- Mínimo 12 caracteres\n- Combinación de mayúsculas, minúsculas, números y símbolos\n- No usar información personal\n- Única para cada cuenta\n- Cambiarla periódicamente",
+                            "video_url": "https://www.youtube.com/embed/Yn-7h6E7pCg",
+                            "video_duration": 180
                         },
                         {
                             "title": "Gestores de Contraseñas",
-                            "content": "Los gestores de contraseñas son herramientas esenciales para mantener contraseñas únicas y seguras sin tener que recordarlas todas.\n\n**Beneficios:**\n- Genera contraseñas complejas automáticamente\n- Almacena de forma segura\n- Autocompletado seguro\n- Sincronización entre dispositivos"
+                            "content": "Los gestores de contraseñas son herramientas esenciales para mantener contraseñas únicas y seguras sin tener que recordarlas todas.\n\n**Beneficios:**\n- Genera contraseñas complejas automáticamente\n- Almacena de forma segura\n- Autocompletado seguro\n- Sincronización entre dispositivos",
+                            "video_url": "https://www.youtube.com/embed/i0e-O-K_RAs",
+                            "video_duration": 180
                         }
                     ],
                     "quiz": {
@@ -211,11 +225,15 @@
                     "lessons": [
                         {
                             "title": "¿Qué es el Phishing?",
-                            "content": "El phishing es un ataque donde los criminales se hacen pasar por entidades legítimas para robar información confidencial como contraseñas, datos bancarios o información personal.\n\n**Señales de alerta:**\n- Correos con urgencia extrema\n- Errores ortográficos y gramaticales\n- Remitentes desconocidos o sospechosos\n- Enlaces que no coinciden con el destino\n- Solicitudes de información confidencial"
+                            "content": "El phishing es un ataque donde los criminales se hacen pasar por entidades legítimas para robar información confidencial como contraseñas, datos bancarios o información personal.\n\n**Señales de alerta:**\n- Correos con urgencia extrema\n- Errores ortográficos y gramaticales\n- Remitentes desconocidos o sospechosos\n- Enlaces que no coinciden con el destino\n- Solicitudes de información confidencial",
+                            "video_url": "https://www.youtube.com/embed/QZ0D2F8w004",
+                            "video_duration": 120
                         },
                         {
                             "title": "Cómo Protegerte",
-                            "content": "La mejor defensa contra el phishing es la educación y la precaución.\n\n**Mejores prácticas:**\n- Verifica siempre el remitente\n- No hagas clic en enlaces sospechosos\n- Escribe URLs directamente en el navegador\n- Usa autenticación de dos factores\n- Reporta correos sospechosos"
+                            "content": "La mejor defensa contra el phishing es la educación y la precaución.\n\n**Mejores prácticas:**\n- Verifica siempre el remitente\n- No hagas clic en enlaces sospechosos\n- Escribe URLs directamente en el navegador\n- Usa autenticación de dos factores\n- Reporta correos sospechosos",
+                            "video_url": "https://www.youtube.com/embed/u7y93Yl9_gY",
+                            "video_duration": 180
                         }
                     ],
                     "quiz": {
@@ -262,11 +280,15 @@
                     "lessons": [
                         {
                             "title": "Datos Sensibles",
-                            "content": "Los datos sensibles incluyen información personal, financiera, médica o cualquier dato que pueda causar daño si se divulga.\n\n**Tipos de datos sensibles:**\n- Información personal identificable (PII)\n- Datos financieros\n- Información médica\n- Secretos comerciales\n- Credenciales de acceso"
+                            "content": "Los datos sensibles incluyen información personal, financiera, médica o cualquier dato que pueda causar daño si se divulga.\n\n**Tipos de datos sensibles:**\n- Información personal identificable (PII)\n- Datos financieros\n- Información médica\n- Secretos comerciales\n- Credenciales de acceso",
+                            "video_url": "https://www.youtube.com/embed/X9YJ_Xm8IsE",
+                            "video_duration": 180
                         },
                         {
                             "title": "Mejores Prácticas",
-                            "content": "Proteger los datos es responsabilidad de todos en la organización.\n\n**Acciones clave:**\n- Cifra información sensible\n- Usa redes seguras (evita WiFi público)\n- Bloquea tu dispositivo al alejarte\n- No compartas credenciales\n- Destruye documentos confidenciales adecuadamente"
+                            "content": "Proteger los datos es responsabilidad de todos en la organización.\n\n**Acciones clave:**\n- Cifra información sensible\n- Usa redes seguras (evita WiFi público)\n- Bloquea tu dispositivo al alejarte\n- No compartas credenciales\n- Destruye documentos confidenciales adecuadamente",
+                            "video_url": "https://www.youtube.com/embed/zO_G5_re8X4",
+                            "video_duration": 240
                         }
                     ],
                     "quiz": {
@@ -316,42 +338,88 @@
             "title": "Primer Paso",
             "description": "Completa tu primera capacitación",
             "icon": "award",
-            "color": "#4facfe"
+            "color": "#4facfe",
+            "image": "/assets/achievements/first-course.png"
         },
         {
             "id": "perfect-score",
             "title": "Perfeccionista",
             "description": "Obtén 100% en un cuestionario",
             "icon": "star",
-            "color": "#ffd700"
+            "color": "#ffd700",
+            "image": "/assets/achievements/perfect-score.png"
         },
         {
             "id": "all-soft-skills",
             "title": "Maestro de Habilidades Blandas",
             "description": "Completa todos los módulos de Habilidades Blandas",
             "icon": "users",
-            "color": "#667eea"
+            "color": "#667eea",
+            "image": "/assets/achievements/all-soft-skills.png"
         },
         {
             "id": "all-security",
             "title": "Guardián de la Seguridad",
             "description": "Completa todos los módulos de Seguridad de la Información",
             "icon": "shield",
-            "color": "#f5576c"
+            "color": "#f5576c",
+            "image": "/assets/achievements/all-security.png"
         },
         {
             "id": "top-scorer",
             "title": "Élite",
             "description": "Alcanza el top 3 del ranking",
             "icon": "trophy",
-            "color": "#ffd700"
+            "color": "#ffd700",
+            "image": "/assets/achievements/top-scorer.png"
         },
         {
             "id": "all-courses",
             "title": "Completista",
             "description": "Completa todas las capacitaciones disponibles",
             "icon": "check-circle",
-            "color": "#00f2fe"
+            "color": "#00f2fe",
+            "image": "/assets/achievements/all-courses.png"
+        },
+        {
+            "id": "speed-demon",
+            "title": "Demonio de la Velocidad",
+            "description": "Obtén 100% en menos de 1 minuto",
+            "icon": "zap",
+            "color": "#f5576c",
+            "image": "/assets/achievements/speed-demon.png"
+        },
+        {
+            "id": "dedicated-student",
+            "title": "Estudiante Dedicado",
+            "description": "Completa 5 módulos sin fallar ningún intento",
+            "icon": "book-open",
+            "color": "#4facfe",
+            "image": "/assets/achievements/dedicated-student.png"
+        },
+        {
+            "id": "night-owl",
+            "title": "Búho Nocturno",
+            "description": "Completa un módulo después de las 10 PM",
+            "icon": "moon",
+            "color": "#667eea",
+            "image": "/assets/achievements/night-owl.png"
+        },
+        {
+            "id": "early-bird",
+            "title": "Madrugador",
+            "description": "Completa un módulo antes de las 8 AM",
+            "icon": "sun",
+            "color": "#ffd700",
+            "image": "/assets/achievements/early-bird.png"
+        },
+        {
+            "id": "streak-3",
+            "title": "Racha de Bronce",
+            "description": "Completa módulos en 3 días diferentes consecutivos",
+            "icon": "flame",
+            "color": "#f5576c",
+            "image": "/assets/achievements/streak-3.png"
         }
     ]
 }
