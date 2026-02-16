@@ -2,6 +2,10 @@
 
 Aplicación web completa de capacitación con backend Node.js/Express, base de datos MySQL, verificación de cuenta por email, sistema de roles (RBAC) y panel de administración.
 
+## 📖 Documentación
+
+- [Estructura de Base de Datos](docs/DATABASE.md): Diagrama Entidad-Relación y diccionario de datos.
+
 ## 📋 Requisitos Previos
 
 - Node.js (v14 o superior)
