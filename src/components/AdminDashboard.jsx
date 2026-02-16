@@ -175,15 +175,30 @@ const AdminDashboard = ({ onDataRefresh }) => {
         );
     };
 
+    const handleSelectAllFiltered = (filteredList) => {
+        const filteredIds = filteredList.map(u => u.id);
+        const allSelected = filteredIds.every(id => selectedUsersForAssignment.includes(id));
+
+        if (allSelected) {
+            setSelectedUsersForAssignment(prev => prev.filter(id => !filteredIds.includes(id)));
+        } else {
+            setSelectedUsersForAssignment(prev => [...new Set([...prev, ...filteredIds])]);
+        }
+    };
+
     const filteredUsers = users.filter(user =>
         user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
         user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
         `${user.nombres} ${user.apellidos}`.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    // Usuarios que NO están asignados al curso seleccionado (todos los roles permitidos)
+    // Usuarios que NO están asignados al curso seleccionado
     const availableUsersForCourse = users.filter(user =>
         !courseAssignments.some(a => a.id === user.id)
+    );
+
+    const currentFilteredAvailable = availableUsersForCourse.filter(u =>
+        `${u.nombres} ${u.apellidos} ${u.username} ${u.dni} ${u.email}`.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     if (loading && !selectedCourse) return (
@@ -435,28 +450,62 @@ const AdminDashboard = ({ onDataRefresh }) => {
                                                 </div>
                                             </div>
 
-                                            <div className="selectable-user-list">
+                                            <div className="selectable-user-list scroll-shadow">
                                                 {availableUsersForCourse.length === 0 ? (
-                                                    <p className="text-center p-4 opacity-60">No hay más usuarios disponibles para asignar.</p>
+                                                    <p className="text-center p-8 opacity-60">No hay más usuarios disponibles para asignar.</p>
                                                 ) : (
-                                                    availableUsersForCourse
-                                                        .filter(u => `${u.nombres} ${u.username}`.toLowerCase().includes(searchTerm.toLowerCase()))
-                                                        .map(u => (
-                                                            <div
-                                                                key={u.id}
-                                                                className={`user-selection-item ${selectedUsersForAssignment.includes(u.id) ? 'selected' : ''}`}
-                                                                onClick={() => toggleUserSelection(u.id)}
-                                                            >
-                                                                <div className="user-initial">{u.nombres[0]}</div>
-                                                                <div className="user-details">
-                                                                    <strong>{u.nombres} {u.apellidos}</strong>
-                                                                    <span>@{u.username}</span>
-                                                                </div>
-                                                                <div className="checkbox-indicator">
-                                                                    {selectedUsersForAssignment.includes(u.id) ? <CheckCircle size={16} /> : <div className="circle-outline" />}
-                                                                </div>
-                                                            </div>
-                                                        ))
+                                                    <table className="mini-table assignment-table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th style={{ width: '40px' }}>
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        checked={currentFilteredAvailable.length > 0 && currentFilteredAvailable.every(u => selectedUsersForAssignment.includes(u.id))}
+                                                                        onChange={() => handleSelectAllFiltered(currentFilteredAvailable)}
+                                                                        className="custom-checkbox"
+                                                                    />
+                                                                </th>
+                                                                <th>Personal</th>
+                                                                <th>DNI</th>
+                                                                <th>Email</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {currentFilteredAvailable.length === 0 ? (
+                                                                <tr>
+                                                                    <td colSpan="4" className="text-center p-4 opacity-50 italic">No se encontraron usuarios que coincidan</td>
+                                                                </tr>
+                                                            ) : (
+                                                                currentFilteredAvailable.map(u => (
+                                                                    <tr
+                                                                        key={u.id}
+                                                                        className={`selectable-row ${selectedUsersForAssignment.includes(u.id) ? 'selected' : ''}`}
+                                                                        onClick={() => toggleUserSelection(u.id)}
+                                                                    >
+                                                                        <td>
+                                                                            <input
+                                                                                type="checkbox"
+                                                                                checked={selectedUsersForAssignment.includes(u.id)}
+                                                                                readOnly
+                                                                                className="custom-checkbox"
+                                                                            />
+                                                                        </td>
+                                                                        <td>
+                                                                            <div className="flex items-center gap-2">
+                                                                                <div className="user-initial-mini">{u.nombres[0]}</div>
+                                                                                <div className="user-info-mini">
+                                                                                    <strong>{u.nombres} {u.apellidos}</strong>
+                                                                                    <span>@{u.username}</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td className="text-xs font-mono">{u.dni}</td>
+                                                                        <td className="text-xs opacity-70">{u.email}</td>
+                                                                    </tr>
+                                                                ))
+                                                            )}
+                                                        </tbody>
+                                                    </table>
                                                 )}
                                             </div>
 

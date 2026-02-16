@@ -377,63 +377,90 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.user-selection-item {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    padding: 0.75rem;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    margin-bottom: 0.5rem;
-    background: rgba(255, 255, 255, 0.03);
+/* Estilos para Tabla de Asignación */
+.assignment-table {
+    margin-top: 0;
+}
+
+.assignment-table th {
+    position: sticky;
+    top: 0;
+    background: rgba(30, 41, 59, 0.95);
+    backdrop-filter: blur(5px);
+    z-index: 10;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.selectable-row {
     transition: all var(--transition-fast);
 }
 
-.user-selection-item:hover {
-    background: rgba(255, 255, 255, 0.08);
+.selectable-row:hover {
+    background: rgba(255, 255, 255, 0.05);
 }
 
-.user-selection-item.selected {
-    background: rgba(79, 172, 254, 0.15);
-    border: 1px solid rgba(79, 172, 254, 0.3);
+.selectable-row.selected {
+    background: rgba(79, 172, 254, 0.1);
 }
 
-.user-initial {
-    width: 32px;
-    height: 32px;
+.selectable-row.selected td {
+    border-bottom-color: rgba(79, 172, 254, 0.2);
+}
+
+.user-initial-mini {
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    background: var(--accent-blue);
+    background: linear-gradient(135deg, var(--accent-blue), #00f2fe);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: bold;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
+    color: white;
 }
 
-.user-details {
-    flex: 1;
+.user-info-mini {
     display: flex;
     flex-direction: column;
 }
 
-.user-details strong {
-    font-size: 0.9rem;
+.user-info-mini strong {
+    font-size: 0.85rem;
+    display: block;
 }
 
-.user-details span {
-    font-size: 0.75rem;
+.user-info-mini span {
+    font-size: 0.7rem;
     opacity: 0.6;
 }
 
-.circle-outline {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+.custom-checkbox {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--accent-blue);
 }
 
-.checkbox-indicator {
-    color: var(--accent-blue);
+.scroll-shadow {
+    position: relative;
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.scroll-shadow::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-shadow::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
 }
 
 /* Utilities */
